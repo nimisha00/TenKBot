@@ -4,6 +4,9 @@ import os
 import tempfile
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ─── Page Config ──────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -341,10 +344,12 @@ with st.sidebar:
 
     if llm_provider == "Google Gemini":
         llm_model = st.selectbox("Model", ["gemini-2.5-flash", "gemini-1.5-flash", "gemini-1.5-pro"])
-        llm_api_key = st.text_input("Gemini API Key", type="password")
+        default_gemini_key = os.getenv("GEMINI_API_KEY", "")
+        llm_api_key = st.text_input("Gemini API Key", type="password", value=default_gemini_key)
     elif llm_provider == "OpenAI":
         llm_model = st.selectbox("Model", ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"])
-        llm_api_key = st.text_input("OpenAI API Key", type="password")
+        default_openai_key = os.getenv("OPENAI_API_KEY", "")
+        llm_api_key = st.text_input("OpenAI API Key", type="password", value=default_openai_key)
     else:
         llm_model = st.text_input("Model name", value="llama3.1")
         llm_api_key = None
@@ -356,9 +361,11 @@ with st.sidebar:
     st.markdown("### 🔢 Embedding Model")
     embed_provider = st.selectbox("Embedding Provider", ["Google Gemini", "OpenAI", "Ollama (Local)"])
     if embed_provider == "Google Gemini":
-        embed_key = st.text_input("Gemini API Key (embeddings)", type="password", key="gk2")
+        default_gemini_embed_key = os.getenv("GEMINI_API_KEY", "")
+        embed_key = st.text_input("Gemini API Key (embeddings)", type="password", key="gk2", value=default_gemini_embed_key)
     elif embed_provider == "OpenAI":
-        embed_key = st.text_input("OpenAI API Key (embeddings)", type="password", key="ok2")
+        default_openai_embed_key = os.getenv("OPENAI_API_KEY", "")
+        embed_key = st.text_input("OpenAI API Key (embeddings)", type="password", key="ok2", value=default_openai_embed_key)
     else:
         embed_key = None
         st.info("Using Ollama nomic-embed-text. Ensure Ollama is running.")

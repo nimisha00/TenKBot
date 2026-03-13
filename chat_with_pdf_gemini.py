@@ -14,9 +14,16 @@ import time
 import google.generativeai as genai
 from google.api_core import retry
 
+from dotenv import load_dotenv
 
-# Set Google API key (replace with your key or use an env variable)
-GOOGLE_API_KEY = 'AIzaSyCIvJiNda7c1Uc6qtKKBRWk6445-8tYf0c' # "YOUR_GOOGLE_API_KEY"  # Replace with your actual Gemini API key
+load_dotenv()
+
+
+# Set Google API key from environment (.env managed)
+GOOGLE_API_KEY = os.getenv("GEMINI_API_WITH_PDF_KEY")
+if not GOOGLE_API_KEY:
+    st.error("Gemini API key not found. Please set GEMINI_API_KEY or GOOGLE_API_KEY in your .env file.")
+    st.stop()
 os.environ["GOOGLE_API_KEY"] = GOOGLE_API_KEY
 
 
